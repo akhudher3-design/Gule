@@ -1,0 +1,270 @@
+/* ===== CSS VARIABLES FOR THEME ===== */
+:root {
+  --bg-cream: #FAF8F5;
+  --bg-champagne: #F5F0E8;
+  --bg-ivory: #FFFEFB;
+  --bg-warmwhite: #FDFCFA;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --text-charcoal: #1A1A1A;
+  --text-charcoal-light: #2D2D2D;
+  --text-softgray: #6B6B6B;
+  --border-gold: rgba(201, 169, 110, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-cream: #0F0F0F;
+  --bg-champagne: #1A1714;
+  --bg-ivory: #141412;
+  --bg-warmwhite: #121210;
+  --bg-card: rgba(30, 30, 30, 0.7);
+  --text-charcoal: #F5F0E8;
+  --text-charcoal-light: #E8DDD0;
+  --text-softgray: #A0A0A0;
+  --border-gold: rgba(201, 169, 110, 0.2);
+}
+
+/* ===== PRELOADER ===== */
+#preloader {
+  background-color: var(--bg-cream);
+}
+
+/* ===== NAVBAR ===== */
+.nav-inner {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-gold);
+  position: relative;
+}
+
+#navbar.scrolled .nav-inner {
+  background: var(--bg-card);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] #navbar.scrolled .nav-inner {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: var(--text-charcoal);
+}
+
+.theme-toggle:hover {
+  border-color: #C9A96E;
+  transform: scale(1.05);
+}
+
+.theme-toggle .sun-icon,
+.theme-toggle .moon-icon {
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle .sun-icon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle .moon-icon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ===== SECTIONS ===== */
+.bg-cream {
+  background-color: var(--bg-cream) !important;
+}
+
+.bg-warmwhite {
+  background-color: var(--bg-warmwhite) !important;
+}
+
+.bg-charcoal {
+  background-color: #1A1A1A !important;
+}
+
+[data-theme="dark"] .bg-charcoal {
+  background-color: #0A0A0A !important;
+}
+
+/* ===== HERO LOGO ===== */
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.hero-logo-img {
+  width: 140px;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: heroLogoIn 1s ease 0.8s forwards;
+}
+
+@keyframes heroLogoIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== TEXT COLORS ===== */
+.text-charcoal {
+  color: var(--text-charcoal) !important;
+}
+
+.text-softgray {
+  color: var(--text-softgray) !important;
+}
+
+/* ===== SERVICE CARDS ===== */
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+}
+
+.why-card {
+  background: var(--bg-card);
+}
+
+/* ===== MOBILE MENU ===== */
+#mobile-menu {
+  background: var(--bg-cream) !important;
+  border-top: 1px solid var(--border-gold);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 100;
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] #mobile-menu {
+  background: #1A1A1A !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+#mobile-menu a {
+  display: block;
+  padding: 0.75rem 0;
+}
+
+/* ===== MAGNETIC BUTTON ===== */
+.magnetic-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.magnetic-btn:hover::before {
+  left: 100%;
+}
+
+/* ===== TILT CARD EFFECT ===== */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.tilt-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(201, 169, 110, 0.15), transparent 60%);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.tilt-card:hover .tilt-glow {
+  opacity: 1;
+}
+
+/* ===== PROCESS TIMELINE ===== */
+.process-line {
+  background: var(--text-charcoal);
+  opacity: 0.1;
+}
+
+[data-theme="dark"] .process-line {
+  opacity: 0.2;
+}
+
+.process-dot {
+  background: var(--bg-cream);
+}
+
+/* ===== FOOTER ===== */
+.bg-charcoal-light {
+  background-color: var(--text-charcoal-light);
+}
+
+[data-theme="dark"] .bg-charcoal-light {
+  background-color: #0D0D0D;
+}
+
+/* ===== SMOOTH SCROLL ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== RESPONSIVE IMPROVEMENTS ===== */
+@media (max-width: 640px) {
+  .hero-logo-img {
+    width: 100px;
+  }
+  
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .hero-logo-img {
+    opacity: 1;
+    transform: none;
+  }
+}
